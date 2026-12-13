@@ -1,281 +1,173 @@
-# Memora — The Founder's Brain 🧠
-
-> Your company's institutional memory. Persists across every session. Organises itself overnight. Gets sharper the more you feed it.
+<div align="center">
+  <a href="https://www.kynetiqlabs.com">
+    <img src="https://www.kynetiqlabs.com/icon-48.png" width="44" height="44" alt="Kynetiq Labs" />
+  </a>
+  <h1>Memora</h1>
+  <p>
+    <strong>The founder's persistent memory layer built on Claude and plain-text Obsidian vaults.</strong>
+  </p>
+  <p>
+    Institutional memory that loads before you type, compounds across every venture, and runs 27 founder playbooks from local Markdown files you own.
+  </p>
+  <p>
+    <a href="#architecture">Architecture</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#vault-layout">Vault Layout</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#playbooks">Playbooks</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#setup">Quickstart</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://www.kynetiqlabs.com">Kynetiq Labs</a>
+  </p>
+</div>
 
 ---
 
-**Memora** turns Claude into a founder-grade intelligence layer built on plain-text files you own. Your decisions, your market signals, your GTM rationale, your investor conversations — all of it remembered, cross-linked, and ready to reason from the moment you open a chat.
+## Why Memora Exists
 
-No re-briefing. No context loss. No starting from scratch.
+Founders spend hours re-briefing teammates, advisors, investors, and AI assistants on context that already exists in their heads. Every cold chat starts from zero. Every closed session loses the rationale behind decisions, GTM positioning, and competitive signals.
 
----
+**Memora** replaces ephemeral chat history with a structured, plain-text knowledge vault that Claude reads before answering. Decisions, market intelligence, and operating playbooks live in Markdown files under your control and grow sharper every week.
 
-## The problem every founder has
-
-You re-brief people constantly.
-
-Your CTO. Your first sales hire. A new advisor. A VC on their third meeting. You spend hours reconstructing context that already exists inside your head — because there's nowhere for it to live except there.
-
-Then you open Claude. And you do it again.
-
-Every session starts cold. Every time you close the chat, the context dies. You're the single point of failure for your own company's memory.
-
-Memora fixes this. Your vault holds everything. Claude reads it before answering. You stop re-briefing and start building.
-
----
-
-## What you get
-
+```mermaid
+flowchart LR
+  A["Raw Signals & Calls<br/>(Inputs)"] --> B["Capture & Synthesis<br/>(prompts/05-capture-signal.md)"]
+  B --> C["Persistent Vault<br/>(CLAUDE.md + Venture Graph)"]
+  C --> D["Execution Playbooks<br/>(27 Domain Workflows)"]
+  D --> E["Deliverables<br/>(Outputs & Feedback)"]
+  E --> C
+  C --> F["7:00 AM Brief<br/>(prompts/04-morning-intel.md)"]
 ```
+
+---
+
+## Architecture
+
+Unlike vector-store RAG over unorganized notes, Memora maintains a pre-reasoned, cross-linked Markdown graph:
+
+1. **Identity Layer (`templates/CLAUDE.md`):** Generated once from a 9-question interview (`prompts/01-founder-profile.md`), encoding company stage, ICP, GTM motion, north star metric, active bets, and competitors so every session opens with full context.
+2. **Venture Pipelines (`prompts/02-build-venture.md`):** Each initiative follows a four-stage directory flow (`Inputs` -> `Process` -> `Outputs` -> `Feedback`) so raw notes never pollute finished deliverables or outcome logs.
+3. **Composable Playbooks (`prompts/03-build-playbook.md`):** Turns any repeated founder workflow into a single-phrase command backed by live vault evidence.
+4. **Autonomous Maintenance (`prompts/04-morning-intel.md`):** Scheduled daily synthesis that files overnight captures, flags stale links, and prepares a three-line morning brief.
+
+---
+
+## Vault Layout
+
+```text
 memora/
+├── LICENSE
+├── README.md
 ├── templates/
-│   └── CLAUDE.md                        ← your founder profile, loads every session automatically
+│   └── CLAUDE.md                        # Founder profile loaded automatically on every session
 ├── prompts/
-│   ├── 01-founder-profile.md            ← Claude interviews you and writes your profile
-│   ├── 02-build-venture.md              ← spins up a venture folder for any initiative
-│   ├── 03-build-playbook.md             ← turns any repeated task into a one-phrase command
-│   ├── 04-morning-intel.md              ← daily brief: filed, flagged, summarised by 7am
-│   └── 05-capture-signal.md             ← drop in any source, Claude files and cross-links it
+│   ├── 01-founder-profile.md            # 9-question onboarding interview -> writes CLAUDE.md
+│   ├── 02-build-venture.md              # Spins up Inputs / Process / Outputs / Feedback per bet
+│   ├── 03-build-playbook.md             # Converts any repeated workflow into a repeatable playbook
+│   ├── 04-morning-intel.md              # Daily 7:00 AM filing, link check, and 3-line brief
+│   └── 05-capture-signal.md             # Ingests calls, links, or notes and cross-links the vault
 └── playbooks/
-    ├── sales/
-    │   ├── pipeline-review.md           ← weekly deal health check, flags stale and at-risk
-    │   ├── deal-autopsy.md              ← diagnose every lost deal into one process change
-    │   ├── cold-outreach.md             ← prospect research → 3 tailored email variants
-    │   └── customer-expansion.md        ← find upsell and expansion before it finds you
-    ├── fundraising/
-    │   ├── investor-research.md         ← pre-meeting brief, right angle, right questions
-    │   ├── monthly-investor-update.md   ← draft your investor update from vault data
-    │   ├── data-room-checklist.md       ← stage-matched due diligence gap analysis
-    │   └── term-sheet-compare.md        ← plain-English term sheet comparison
-    ├── hiring/
-    │   ├── job-description.md           ← role-specific JD grounded in your company context
-    │   ├── interview-scorecard.md       ← 5 dimensions, anchored questions, calibration guide
-    │   ├── onboarding-brief.md          ← first-30-days brief built from the full vault
-    │   └── reference-check-prep.md      ← tailored questions that get past polished references
-    ├── product/
-    │   ├── prd-from-calls.md            ← synthesise discovery calls into a real PRD
-    │   ├── feature-prioritization.md    ← score features against ICP, north star, and GTM
-    │   ├── release-notes.md             ← translate eng tickets into user-facing language
-    │   └── competitor-feature-gap.md    ← analyse any competitor move and respond
-    ├── content/
-    │   ├── linkedin-from-insight.md     ← vault insight → 3 LinkedIn post variants
-    │   ├── founder-newsletter.md        ← weekly debrief → newsletter draft
-    │   ├── case-study.md                ← customer story → full case study + deck-ready short
-    │   └── content-calendar.md          ← 4-week calendar grounded in vault signals
-    ├── strategy/
-    │   ├── weekly-debrief.md            ← founder weekly review + pattern detection
-    │   ├── quarterly-planning.md        ← quarter in review + next quarter goals
-    │   ├── advisor-brief.md             ← pre-call brief with the right ask
-    │   ├── partnership-eval.md          ← evaluate any partnership against 5 dimensions
-    │   └── board-pack.md                ← full board pack from vault data
-    └── intelligence/
-        ├── industry-signal.md           ← filter any market report to what actually matters
-        └── regulatory-watch.md          ← regulatory change → impact assessment + action plan
+    ├── sales/                           # pipeline-review, deal-autopsy, cold-outreach, customer-expansion
+    ├── fundraising/                     # investor-research, monthly-investor-update, data-room-checklist, term-sheet-compare
+    ├── hiring/                          # job-description, interview-scorecard, onboarding-brief, reference-check-prep
+    ├── product/                         # prd-from-calls, feature-prioritization, release-notes, competitor-feature-gap
+    ├── content/                         # linkedin-from-insight, founder-newsletter, case-study, content-calendar
+    ├── strategy/                        # weekly-debrief, quarterly-planning, advisor-brief, partnership-eval, board-pack
+    └── intelligence/                    # industry-signal, regulatory-watch
 ```
 
 ---
 
-## What Memora can do — as a founder
+## Playbooks
 
-### Your context loads before you type a word
+27 domain-specific playbooks organized across seven core founder functions:
 
-Run `01-founder-profile.md` once. Claude interviews you across 9 questions — your company stage, ICP, GTM motion, north star metric, active ventures, fundraise status, competitors. It writes all of it into `CLAUDE.md`.
-
-From that moment, every Claude session opens with full context already loaded. No introduction. No "let me give you some background." You open the chat and go straight to the problem.
-
----
-
-### Investor and board prep in minutes, not hours
-
-Board call on Friday. You say: **"run the board-prep playbook."**
-
-Claude reads your last 30 days of Outputs and Feedback, pulls your north star metric, surfaces what shipped and what stalled, and hands you a board-ready narrative. You edit for 10 minutes instead of spending 3 hours reconstructing what actually happened.
-
-Same for investor updates. One phrase. Draft from your real metrics. Done.
+| Domain | Included Playbooks | Primary Output |
+| :--- | :--- | :--- |
+| **Sales** | `pipeline-review`, `deal-autopsy`, `cold-outreach`, `customer-expansion` | Deal health audits, loss post-mortems, tailored outreach |
+| **Fundraising** | `investor-research`, `monthly-investor-update`, `data-room-checklist`, `term-sheet-compare` | Investor briefs, metric updates, diligence gap checks |
+| **Hiring** | `job-description`, `interview-scorecard`, `onboarding-brief`, `reference-check-prep` | Anchored scorecards, 30-day onboarding context |
+| **Product** | `prd-from-calls`, `feature-prioritization`, `release-notes`, `competitor-feature-gap` | Discovery-backed PRDs, ICP scoring, release comms |
+| **Content** | `linkedin-from-insight`, `founder-newsletter`, `case-study`, `content-calendar` | Insight-grounded posts, newsletters, customer stories |
+| **Strategy** | `weekly-debrief`, `quarterly-planning`, `advisor-brief`, `partnership-eval`, `board-pack` | Friday pattern detection, board decks, partner evals |
+| **Intelligence** | `industry-signal`, `regulatory-watch` | Filtered market briefings and impact action plans |
 
 ---
 
-### Competitor intelligence that compounds
+## What Changes in Practice
 
-Every time you read a competitor's pricing page, see a feature drop, or hear something in a podcast — drop it in Inputs.
+| Without Memora | With Memora |
+| :--- | :--- |
+| Re-briefing Claude at the start of every chat | `CLAUDE.md` loads your entire company context automatically |
+| Rebuilding board packs and investor updates from scattered tabs | One-phrase playbooks synthesize real metrics from the last 30 days |
+| Competitor research rotting in static slide decks | Living competitive pages cross-linked to positioning and ICP docs |
+| Weeks spent onboarding new hires | Instant role-specific briefs grounded in real ICP and objection logs |
+| Skipped weekly reviews | 500-word Friday debrief surfacing slipped metrics and repeated blockers |
 
-Claude files it under that competitor, cross-links it to your positioning and ICP pages, and flags: *"this changes your differentiation story in the enterprise segment."*
+### Compounding Horizon
 
-Six months in, you have a living competitive map — not a deck that went stale in February.
-
----
-
-### Your GTM motion, documented and queryable
-
-Your sales motion, your ICP definition, your objection-handling — all of it in the vault.
-
-When you hire your first sales rep, you don't scramble to write a playbook. You say "pull everything we know about our ICP and top objections" and Memora hands them a brief. Onboarding that used to take weeks takes days.
-
----
-
-### A morning brief before you open a single tab
-
-The daily automation runs at 7am. By the time you pick up your phone:
-
-- Anything dropped in overnight is filed and cross-linked
-- Stale notes and broken links are flagged
-- You get a 3-line brief: what came in, what needs resolving, the one thing in the vault that matters most given your current goals
-
----
-
-### A weekly debrief that finds patterns you miss
-
-Every Friday: **"run the weekly-debrief playbook."**
-
-Claude reads all your Feedback and Outputs from the week, checks your north star metric, and writes a founder debrief — what shipped, what stalled (honestly), key signals captured, and the one decision you've been avoiding.
-
-After 4 weeks it starts surfacing patterns across debriefs. The thing you keep saying will happen next week. The metric that keeps slipping for the same reason. You can't unsee it once it names it.
-
----
-
-### Any repeated task becomes one phrase
-
-Your investor update format. Your hiring brief structure. Your customer discovery call summary.
-
-Do it once, build a playbook from `03-build-playbook.md`. Next time: one phrase, Claude runs the whole workflow from your actual vault data in under a minute.
-
----
-
-## What Memora replaces
-
-| What founders do today | What Memora replaces it with |
-|---|---|
-| Re-briefing Claude every session | `CLAUDE.md` loads — it already knows you |
-| Manually writing board and investor updates | Board-prep and investor-update playbooks |
-| Scattered notes across Notion, email, docs | Single vault, cross-linked, fully queryable |
-| Forgetting why a decision was made | Every Feedback note is dated and linked to the venture |
-| Onboarding new hires from scratch | "Pull everything about our ICP" — done in seconds |
-| Competitor research going stale | Living competitive map, updated on each signal |
-| Weekly reviews you skip because they take too long | One phrase, 500-word debrief, done in 2 minutes |
-
----
-
-## The compounding effect
-
-| Timeline | What Memora knows |
-|---|---|
-| **Month 1** | Your profile, current bets, active ventures |
-| **Month 3** | Your decision history, ICP in depth, competitor moves |
-| **Month 6** | Patterns you didn't notice, 6 months of queryable context, instant onboarding for anyone new |
-
-Most founders carry all of this inside their heads. It dies the moment they close a chat window.
-
-Memora is the system that keeps it alive.
+| Horizon | Vault Depth |
+| :--- | :--- |
+| **Month 1** | Founder profile, active bets, venture directories, baseline playbooks |
+| **Month 3** | Dated decision history, detailed ICP objections, live competitor tracking |
+| **Month 6** | Multi-quarter pattern detection, instant onboarding, compounding institutional memory |
 
 ---
 
 ## Setup
 
-### 1. Install Claude Desktop
+### 1. Prerequisites
 
-Download from `claude.com/download`, install, and sign in. You need a paid plan. Open the app and click the **Code** tab.
+- **Claude Desktop** (`claude.com/download`) with the **Code** tab enabled
+- **Obsidian** (`obsidian.md`) with a new local vault named `memora`
 
-### 2. Install Obsidian and create your vault
+### 2. Connect Obsidian via Local REST API
 
-Download from `obsidian.md` (free). Click **Create new vault**, name it `memora`, pick a folder, and click Create.
+In Obsidian: **Settings -> Community plugins -> Turn on community plugins -> Browse -> Local REST API -> Install -> Enable**, then copy your API key.
 
-### 3. Connect Obsidian to Claude
-
-In Obsidian: **Settings → Community plugins → Turn on community plugins → Browse → search "Local REST API" → Install → Enable.**
-
-Open the plugin settings and copy the API Key.
-
-**Modern method (recommended):**
+**HTTP / HTTPS MCP (recommended):**
 
 ```bash
 claude mcp add --transport http obsidian https://127.0.0.1:27124/mcp/ --header "Authorization: Bearer YOUR-API-KEY"
 ```
 
-If you get a certificate warning, switch to HTTP:
+If local self-signed HTTPS prompts a certificate warning, use HTTP on port `27123`:
 
 ```bash
 claude mcp add --transport http obsidian http://127.0.0.1:27123/mcp/ --header "Authorization: Bearer YOUR-API-KEY"
 ```
 
-**Classic method (fallback, requires Node.js or uv):**
+**Fallback stdio MCP (`uvx`):**
 
 ```bash
 claude mcp add-json obsidian-vault '{ "command": "uvx", "args": ["mcp-obsidian"], "env": { "OBSIDIAN_API_KEY": "YOUR-API-KEY", "OBSIDIAN_HOST": "127.0.0.1", "OBSIDIAN_PORT": "27124" } }'
 ```
 
-**Test it:** In Claude Code, type: `list every file in my Obsidian vault`. If it reads your notes back, you're connected.
+Verify the connection in Claude Code by asking it to list files in your Obsidian vault.
+
+### 3. Initialize Your Vault
+
+1. **Founder Profile:** Run the prompt in `prompts/01-founder-profile.md` to generate `CLAUDE.md` at your vault root.
+2. **First Venture:** Run `prompts/02-build-venture.md` to create an `Inputs / Process / Outputs / Feedback` folder for an active initiative.
+3. **Custom Playbooks:** Use `prompts/03-build-playbook.md` to capture recurring tasks into reusable commands.
+4. **Daily 7:00 AM Schedule (Optional):** In Claude Desktop (**Schedule -> + New task -> Daily 7:00 AM**), wire `prompts/04-morning-intel.md`.
+5. **External Read-Only Context (Optional):** Connect Calendar, Gmail, or Notion MCP servers with read-only permissions.
 
 ---
 
-### 4. Build your founder profile
+## Security Boundary
 
-Paste the prompt from `prompts/01-founder-profile.md` into Claude Code. Claude interviews you once across 9 questions and writes your full profile into `CLAUDE.md` at the vault root.
+Do not rely on prompt instructions alone to protect sensitive files. Connecting an agent to a vault grants file read/write access.
 
-From that moment, every session starts with full context.
-
----
-
-### 5. Set up your first venture
-
-Each initiative gets its own memory. Use `prompts/02-build-venture.md`. You get a clean pipeline:
-
-- **Inputs** — raw material lands here (notes, calls, articles, research)
-- **Process** — Claude works here (drafts, analysis, synthesis)
-- **Outputs** — finished work goes here (decks, memos, messages ready to send)
-- **Feedback** — results and metrics live here (what worked, what didn't, what to change next)
+- Back up the vault to a **private** Git repository for full version history.
+- Scope external MCP integrations to **read-only** wherever possible.
+- Never store API keys, credentials, or secrets inside vault Markdown files.
 
 ---
 
-### 6. Build playbooks for everything you repeat
+## Acknowledgments & License
 
-Investor update. Pipeline review. Competitive teardown. Hiring brief.
+Inspired by Andrej Karpathy's LLM Wiki concept, adapted into a structured founder operating system with profile schemas, venture pipelines, domain playbooks, and daily synthesis.
 
-Use `prompts/03-build-playbook.md`. Show Claude how you do it once. After that, one phrase runs the whole thing.
-
----
-
-### 7. Wire in live data (optional)
-
-```bash
-claude mcp add google-workspace uvx workspace-mcp --tools calendar
-```
-
-Add Gmail, Slack, or Notion the same way. Grant read-only access wherever you can.
-
----
-
-### 8. Put it on autopilot
-
-In Claude Desktop: **Schedule tab → + New task → Daily 7:00am.**
-
-Paste the prompt from `prompts/04-morning-intel.md`. You wake up to an organised vault and a 3-line brief every morning.
-
----
-
-## The one rule you never break
-
-Telling an agent "don't delete this" is a wish, not a setting. Connecting Claude to your vault grants full read/write/delete access — a real data-loss risk.
-
-- Keep a private GitHub backup of your vault (version history + sync, for free)
-- Grant read-only, scoped access wherever the workflow allows
-- Never put secrets, API keys, or passwords inside notes the agent can read
-
-A boundary enforced by permissions is real. A boundary written in a prompt is not.
-
----
-
-## Why this beats one long chat
-
-A long chat holds context until it collapses: it slows down, burns tokens re-reading itself on every reply, and loses everything when you close the window.
-
-Memora holds context in plain-text files you own. It only pulls what's relevant into each session. One gets slower and more expensive as it grows. The other gets sharper.
-
-This also isn't search over a pile of notes (RAG). It's a structured, pre-reasoned set of pages Claude is meant to reason *from* — not dig through at query time. That's why answers improve as the vault grows.
-
----
-
-## Credit
-
-The "let the LLM build and maintain the wiki" pattern originates from Andrej Karpathy's LLM Wiki gist. Memora is a founder-focused build of that idea — with the profile schema, venture structure, playbooks, and morning automation wired in.
-
-MIT licensed. Clone it, make it yours.
+MIT License. Copyright (c) 2026 [Kynetiq Labs](https://www.kynetiqlabs.com).
