@@ -166,6 +166,15 @@ Do not rely on prompt instructions alone to protect sensitive files. Connecting 
 
 ---
 
+## Contributing
+
+Contributions to playbooks, prompt templates, and vault workflows are welcome:
+
+- Keep templates model-agnostic and free of hardcoded vault paths or secrets.
+- Open a pull request against `main` describing the workflow or prompt improvement.
+
+---
+
 ## Acknowledgments & License
 
 Inspired by Andrej Karpathy's LLM Wiki concept, adapted into a structured founder operating system with profile schemas, venture pipelines, domain playbooks, and daily synthesis.
